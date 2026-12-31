@@ -25,17 +25,17 @@
           <span class="text-xs font-bold uppercase tracking-[0.3em] text-violet-400">Admin</span>
         <% end %>
 
-        <% if authenticated? %>
-          <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-neutral-300">
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-neutral-300">
+          <% if authenticated? %>
             <%= link_to "Dashboard", admin_root_path, class: "hover:text-white" %>
             <%= link_to "Cars", admin_cars_path, class: "hover:text-red-400" %>
             <%= link_to "Circuits", admin_circuits_path, class: "hover:text-amber-300" %>
             <%= link_to "Drivers", admin_drivers_path, class: "hover:text-sky-300" %>
             <%= link_to "Teams", admin_teams_path, class: "hover:text-emerald-300" %>
-            <%= link_to "View site", "/", class: "text-neutral-500 hover:text-white", data: { turbo: false } %>
             <%= button_to "Sign out", admin_logout_path, method: :delete, class: "cursor-pointer rounded-lg px-2 py-1 text-neutral-400 hover:text-red-400" %>
-          </nav>
-        <% end %>
+          <% end %>
+          <%= link_to "← Back to home", root_path, class: "text-neutral-400 hover:text-white", data: { turbo: false } %>
+        </nav>
       </div>
     </header>
 

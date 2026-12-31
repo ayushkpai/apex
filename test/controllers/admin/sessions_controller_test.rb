@@ -6,6 +6,7 @@ class Admin::SessionsControllerTest < ActionDispatch::IntegrationTest
   test "login page is at /admin/login" do
     get admin_login_path
     assert_response :success
+    assert_select "a[href='/']", text: /Back to home/
   end
 
   test "create with valid credentials" do
