@@ -11,7 +11,7 @@
     <div>
       <%= form.text_area field, rows: rows, placeholder: placeholder,
             data: { markdown_preview_target: "input", action: "input->markdown-preview#update" },
-            class: "block w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3 font-mono text-sm leading-relaxed text-white placeholder-neutral-600 focus:border-red-500 focus:outline-none" %>
+            class: "block w-full rounded-lg border border-neutral-700 bg-neutral-900 p-3 font-mono text-sm leading-relaxed text-white placeholder-neutral-600 focus:border-violet-400 focus:outline-none" %>
       <% form.object.errors[field].each do |message| %>
         <p class="mt-2 text-xs text-red-400"><%= message %></p>
       <% end %>

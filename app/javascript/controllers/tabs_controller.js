@@ -17,12 +17,12 @@ export default class extends Controller {
       const active = i === index
 
       tab.setAttribute("aria-selected", active ? "true" : "false")
-      tab.classList.toggle("bg-red-600", active)
-      tab.classList.toggle("border-red-600", active)
-      tab.classList.toggle("text-white", active)
-      tab.classList.toggle("text-neutral-400", !active)
+      tab.classList.toggle("bg-amber-400", active)
+      tab.classList.toggle("border-amber-400", active)
+      tab.classList.toggle("text-black", active)
       tab.classList.toggle("border-neutral-800", !active)
-      tab.classList.toggle("hover:text-white", !active)
+      tab.classList.toggle("text-neutral-400", !active)
+      tab.classList.toggle("hover:text-amber-300", !active)
     })
 
     this.panelTargets.forEach((panel, i) => panel.classList.toggle("hidden", i !== index))

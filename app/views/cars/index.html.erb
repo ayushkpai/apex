@@ -1,6 +1,6 @@
 <% content_for :title, "Cars · Apex" %>
 
-<%= render "shared/section_header", kicker: "A–Z", title: "Cars", description: "One page per model name, with every generation inside." %>
+<%= render "shared/section_header", kicker: "A–Z", title: "Cars", description: "One page per model name, with every generation inside.", accent: :cars %>
 
 <% if @cars.any? %>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -9,7 +9,8 @@
             title: car.name,
             path: car_path(car),
             image: record_image_source(car, :image, :image_url),
-            subtitle: pluralize(car.generations.size, "generation") %>
+            subtitle: pluralize(car.generations.size, "generation"),
+            accent: :cars %>
     <% end %>
   </div>
 <% else %>

@@ -1,6 +1,6 @@
 <% content_for :title, "Circuits · Apex" %>
 
-<%= render "shared/section_header", kicker: "A–Z", title: "Circuits", description: "Famous circuits past and present — every layout keeps its own map." %>
+<%= render "shared/section_header", kicker: "A–Z", title: "Circuits", description: "Famous circuits past and present — every layout keeps its own map.", accent: :circuits %>
 
 <% if @circuits.any? %>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -10,7 +10,8 @@
             title: circuit.name,
             path: circuit_path(circuit),
             image: layout && record_image_source(layout, :map, :map_url),
-            subtitle: pluralize(circuit.layouts.size, "layout") %>
+            subtitle: pluralize(circuit.layouts.size, "layout"),
+            accent: :circuits %>
     <% end %>
   </div>
 <% else %>

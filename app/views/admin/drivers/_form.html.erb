@@ -30,14 +30,14 @@
 
   <section class="space-y-3 border-t border-neutral-800 pt-8">
     <label class="flex items-center gap-3 text-sm font-semibold text-white">
-      <%= form.check_box :published, class: "size-4 rounded accent-red-600" %>
+      <%= form.check_box :published, class: "size-4 rounded accent-emerald-500" %>
       Published — visible on the public site
     </label>
     <p class="text-xs text-neutral-500">Leave unchecked to keep it as a draft. Publishing needs a story.</p>
   </section>
 
   <div class="flex flex-wrap items-center gap-5 border-t border-neutral-800 pt-6">
-    <%= form.submit "Save driver", class: AdminHelper::PRIMARY_BUTTON %>
+    <%= form.submit "Save driver", class: primary_button(:drivers) %>
     <%= link_to "Cancel", admin_drivers_path, class: "text-sm font-semibold text-neutral-400 hover:text-white" %>
     <% if driver.persisted? %>
       <span class="ml-auto">

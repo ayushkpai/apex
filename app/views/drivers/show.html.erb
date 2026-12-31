@@ -5,17 +5,17 @@
 
 <article>
   <header class="mb-10">
-    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Driver</p>
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-sky-400">Driver</p>
     <h1 class="mt-3 text-4xl font-black uppercase italic leading-none tracking-tight text-white sm:text-6xl"><%= @driver.name %></h1>
     <% if @driver.nationality.present? %>
-      <p class="mt-4 inline-block rounded-full border border-neutral-800 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-300"><%= @driver.nationality %></p>
+      <p class="mt-4 inline-block rounded-full border border-sky-800 bg-sky-950/50 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-sky-200"><%= @driver.nationality %></p>
     <% end %>
   </header>
 
   <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr]">
     <% photo = record_image_source(@driver, :photo, :photo_url) %>
     <% if photo.present? %>
-      <figure class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
+      <figure class="overflow-hidden rounded-2xl border border-sky-900/60 bg-neutral-950">
         <%= image_tag photo, alt: @driver.name, class: "aspect-[3/4] w-full object-cover" %>
       </figure>
     <% end %>
@@ -28,8 +28,8 @@
   <% if @teams.any? %>
     <section class="mt-16">
       <header class="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-neutral-900 pb-4">
-        <h2 class="text-2xl font-black uppercase italic tracking-tight text-white">Teams</h2>
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500"><%= pluralize(@teams.size, "team") %></span>
+        <h2 class="text-2xl font-black uppercase italic tracking-tight text-emerald-400">Teams</h2>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400"><%= pluralize(@teams.size, "team") %></span>
       </header>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <% @teams.each do |team| %>
@@ -37,7 +37,8 @@
                 title: team.name,
                 path: team_path(team),
                 image: record_image_source(team, :image, :image_url),
-                kicker: "Team" %>
+                kicker: "Team",
+                accent: :teams %>
         <% end %>
       </div>
     </section>
@@ -46,8 +47,8 @@
   <% if @cars.any? %>
     <section class="mt-16">
       <header class="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-neutral-900 pb-4">
-        <h2 class="text-2xl font-black uppercase italic tracking-tight text-white">Cars</h2>
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500"><%= pluralize(@cars.size, "car") %></span>
+        <h2 class="text-2xl font-black uppercase italic tracking-tight text-red-400">Cars</h2>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-red-400"><%= pluralize(@cars.size, "car") %></span>
       </header>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <% @cars.each do |car| %>
@@ -55,7 +56,8 @@
                 title: car.name,
                 path: car_path(car),
                 image: record_image_source(car, :image, :image_url),
-                kicker: "Car" %>
+                kicker: "Car",
+                accent: :cars %>
         <% end %>
       </div>
     </section>

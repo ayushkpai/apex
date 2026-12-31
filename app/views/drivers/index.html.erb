@@ -1,6 +1,6 @@
 <% content_for :title, "Drivers · Apex" %>
 
-<%= render "shared/section_header", kicker: "A–Z", title: "Drivers", description: "The people behind the wheel." %>
+<%= render "shared/section_header", kicker: "A–Z", title: "Drivers", description: "The people behind the wheel.", accent: :drivers %>
 
 <% if @drivers.any? %>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -9,7 +9,8 @@
             title: driver.name,
             path: driver_path(driver),
             image: record_image_source(driver, :photo, :photo_url),
-            subtitle: driver.nationality.presence %>
+            subtitle: driver.nationality.presence,
+            accent: :drivers %>
     <% end %>
   </div>
 <% else %>

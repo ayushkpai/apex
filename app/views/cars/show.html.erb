@@ -5,7 +5,7 @@
 
 <article>
   <header class="mb-10">
-    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Car</p>
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-400">Car</p>
     <h1 class="mt-3 text-4xl font-black uppercase italic leading-none tracking-tight text-white sm:text-6xl"><%= @car.name %></h1>
   </header>
 
@@ -23,7 +23,7 @@
   <% if @car.generations.any? %>
     <section class="mt-16">
       <header class="mb-8 border-b border-neutral-900 pb-4">
-        <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Evolution</p>
+        <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-400">Evolution</p>
         <h2 class="mt-2 text-3xl font-black uppercase italic tracking-tight text-white">Generations</h2>
       </header>
 
@@ -31,7 +31,7 @@
         <% @car.generations.each_with_index do |generation, index| %>
           <section class="grid gap-6 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8 <%= generation.image.attached? || generation.image_url.present? ? "lg:grid-cols-[minmax(0,18rem)_1fr]" : "" %>">
             <div>
-              <p class="text-4xl font-black italic leading-none text-neutral-800"><%= format("%02d", index + 1) %></p>
+              <p class="text-4xl font-black italic leading-none text-red-500/30"><%= format("%02d", index + 1) %></p>
               <h3 class="mt-2 text-xl font-black uppercase tracking-tight text-white"><%= generation.label %></h3>
               <% gen_image = record_image_source(generation, :image, :image_url) %>
               <% if gen_image.present? %>

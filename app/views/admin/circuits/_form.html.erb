@@ -37,14 +37,14 @@
 
   <section class="space-y-3 border-t border-neutral-800 pt-8">
     <label class="flex items-center gap-3 text-sm font-semibold text-white">
-      <%= form.check_box :published, class: "size-4 rounded accent-red-600" %>
+      <%= form.check_box :published, class: "size-4 rounded accent-emerald-500" %>
       Published — visible on the public site
     </label>
     <p class="text-xs text-neutral-500">Leave unchecked to keep it as a draft. Publishing needs a story and at least one layout with a map.</p>
   </section>
 
   <div class="flex flex-wrap items-center gap-5 border-t border-neutral-800 pt-6">
-    <%= form.submit "Save circuit", class: AdminHelper::PRIMARY_BUTTON %>
+    <%= form.submit "Save circuit", class: primary_button(:circuits) %>
     <%= link_to "Cancel", admin_circuits_path, class: "text-sm font-semibold text-neutral-400 hover:text-white" %>
     <% if circuit.persisted? %>
       <span class="ml-auto">

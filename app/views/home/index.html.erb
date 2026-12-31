@@ -1,10 +1,10 @@
 <% content_for :title, "Apex — Race cars, circuits, drivers and teams" %>
 
-<section class="relative overflow-hidden rounded-3xl border border-neutral-800 bg-gradient-to-br from-red-950/70 via-neutral-950 to-black px-6 py-12 sm:px-10 sm:py-16">
-  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 via-red-800 to-transparent"></div>
-  <p class="text-xs font-bold uppercase tracking-[0.4em] text-red-400">The free racing reference</p>
+<section class="relative overflow-hidden rounded-3xl border border-neutral-800 bg-gradient-to-br from-red-950/60 via-violet-950/40 to-black px-6 py-12 sm:px-10 sm:py-16">
+  <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 via-amber-400 to-emerald-400"></div>
+  <p class="text-xs font-bold uppercase tracking-[0.4em] text-amber-300">The free racing reference</p>
   <h1 class="mt-4 max-w-3xl text-5xl font-black uppercase italic leading-[0.92] tracking-tighter text-white sm:text-7xl">
-    Racing,<br><span class="text-red-600">on the record.</span>
+    Racing,<br><span class="bg-gradient-to-r from-red-500 via-amber-300 to-emerald-400 bg-clip-text text-transparent">on the record.</span>
   </h1>
   <p class="mt-6 max-w-xl text-base leading-relaxed text-neutral-300">
     Stories and images of the cars, circuits, drivers and teams that define elite circuit racing — past and present.
@@ -12,16 +12,16 @@
 
   <%= form_with url: search_path, method: :get, class: "mt-8 max-w-xl", role: "search" do |form| %>
     <label for="hero-search" class="sr-only">Search Apex</label>
-    <div class="flex overflow-hidden rounded-xl border border-neutral-700 bg-black/70 transition focus-within:border-red-500">
+    <div class="flex overflow-hidden rounded-xl border border-neutral-700 bg-black/70 transition focus-within:border-violet-400">
       <%= form.search_field :q, id: "hero-search", value: params[:q], placeholder: "Search cars, circuits, drivers or teams…", class: "min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none", autocomplete: "off" %>
-      <button type="submit" class="cursor-pointer bg-red-600 px-5 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-red-500">Search</button>
+      <button type="submit" class="cursor-pointer bg-white px-5 py-3 text-xs font-black uppercase tracking-widest text-black transition hover:bg-amber-300">Search</button>
     </div>
   <% end %>
 
   <dl class="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-neutral-800 bg-neutral-800 sm:grid-cols-4">
-    <% [ [ "Cars", @cars.size ], [ "Circuits", @circuits.size ], [ "Drivers", @drivers.size ], [ "Teams", @teams.size ] ].each do |label, count| %>
-      <div class="bg-black/80 px-4 py-4">
-        <dt class="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-neutral-500"><%= label %></dt>
+    <% [ [ "Cars", @cars.size, :cars ], [ "Circuits", @circuits.size, :circuits ], [ "Drivers", @drivers.size, :drivers ], [ "Teams", @teams.size, :teams ] ].each do |label, count, accent| %>
+      <div class="border-t-2 bg-black/80 px-4 py-4 <%= accent_class(accent, :top_border) %>">
+        <dt class="text-[0.65rem] font-bold uppercase tracking-[0.25em] <%= accent_class(accent, :text) %>"><%= label %></dt>
         <dd class="mt-1 text-2xl font-black italic text-white"><%= count %></dd>
       </div>
     <% end %>
@@ -29,21 +29,24 @@
 </section>
 
 <% sections = [
-  { label: "Cars", records: @cars, path: cars_path, description: "One page per model, with its generations.", image: ->(car) { record_image_source(car, :image, :image_url) }, subtitle: ->(car) { pluralize(car.generations.size, "generation") } },
-  { label: "Circuits", records: @circuits, path: circuits_path, description: "Famous tracks, with the map for each layout.", image: ->(circuit) { layout = circuit.layouts.first; layout && record_image_source(layout, :map, :map_url) }, subtitle: ->(circuit) { circuit.layouts.first&.name } },
-  { label: "Drivers", records: @drivers, path: drivers_path, description: "The people behind the wheel.", image: ->(driver) { record_image_source(driver, :photo, :photo_url) }, subtitle: ->(driver) { driver.nationality } },
-  { label: "Teams", records: @teams, path: teams_path, description: "The outfits that go racing.", image: ->(team) { record_image_source(team, :image, :image_url) }, subtitle: ->(team) { pluralize(team.drivers.size, "driver") } }
+  { key: :cars, label: "Cars", records: @cars, path: cars_path, description: "One page per model, with its generations.", image: ->(car) { record_image_source(car, :image, :image_url) }, subtitle: ->(car) { pluralize(car.generations.size, "generation") } },
+  { key: :circuits, label: "Circuits", records: @circuits, path: circuits_path, description: "Famous tracks, with the map for each layout.", image: ->(circuit) { layout = circuit.layouts.first; layout && record_image_source(layout, :map, :map_url) }, subtitle: ->(circuit) { circuit.layouts.first&.name } },
+  { key: :drivers, label: "Drivers", records: @drivers, path: drivers_path, description: "The people behind the wheel.", image: ->(driver) { record_image_source(driver, :photo, :photo_url) }, subtitle: ->(driver) { driver.nationality } },
+  { key: :teams, label: "Teams", records: @teams, path: teams_path, description: "The outfits that go racing.", image: ->(team) { record_image_source(team, :image, :image_url) }, subtitle: ->(team) { pluralize(team.drivers.size, "driver") } }
 ] %>
 
 <% sections.each do |section| %>
   <section class="mt-16">
     <header class="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-neutral-900 pb-4">
       <div>
-        <h2 class="text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl"><%= section[:label] %></h2>
+        <h2 class="flex items-center gap-2.5 text-2xl font-black uppercase italic tracking-tight text-white sm:text-3xl">
+          <span class="inline-block size-2.5 rounded-full <%= accent_class(section[:key], :solid_bg) %>"></span>
+          <%= section[:label] %>
+        </h2>
         <p class="mt-1 text-sm text-neutral-500"><%= section[:description] %></p>
       </div>
       <% if section[:records].any? %>
-        <%= link_to "All #{section[:label].downcase} →", section[:path], class: "text-xs font-bold uppercase tracking-[0.2em] text-red-400 hover:text-red-300" %>
+        <%= link_to "All #{section[:label].downcase} →", section[:path], class: "text-xs font-bold uppercase tracking-[0.2em] #{accent_class(section[:key], :text)} #{accent_class(section[:key], :hover_text)}" %>
       <% end %>
     </header>
 
@@ -54,7 +57,8 @@
                 title: record.name,
                 path: public_path_for(record),
                 image: section[:image].call(record),
-                subtitle: section[:subtitle].call(record) %>
+                subtitle: section[:subtitle].call(record),
+                accent: section[:key] %>
         <% end %>
       </div>
     <% else %>
