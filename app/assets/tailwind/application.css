@@ -5,6 +5,91 @@
   color: #ffffff;
 }
 
+#page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.86);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+#page-loading.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#page-loading .loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+#page-loading .loader-ring-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+}
+
+#page-loading .loader-glow {
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 9999px;
+  background: rgba(124, 58, 237, 0.3);
+  filter: blur(18px);
+}
+
+#page-loading .loader-ring {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #dc2626 65deg,
+    #fbbf24 135deg,
+    #34d399 205deg,
+    #38bdf8 265deg,
+    #7c3aed 325deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  animation: page-loading-spin 0.9s linear infinite;
+}
+
+#page-loading .loader-text {
+  color: #a3a3a3;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+@keyframes page-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-loading .loader-ring {
+    animation: none;
+  }
+}
+
 @layer components {
   .markdown {
     color: #e5e5e5;
