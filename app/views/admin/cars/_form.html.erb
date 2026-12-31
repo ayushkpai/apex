@@ -1,0 +1,57 @@
+<%= form_with model: [ :admin, car ], class: "space-y-8" do |form| %>
+  <%= render "admin/shared/errors", object: car %>
+
+  <section class="space-y-6">
+    <div>
+      <%= form.label :name, class: AdminHelper::LABEL_CLASS %>
+      <%= form.text_field :name, required: true, class: AdminHelper::INPUT_CLASS, placeholder: "e.g. Porsche 911 GT3 R" %>
+      <% car.errors[:name].each do |message| %>
+        <p class="mt-2 text-xs text-red-400"><%= message %></p>
+      <% end %>
+    </div>
+
+    <%= render "admin/shared/image_field", form: form, slot: :image, url_field: :image_url, label: "Car image" %>
+
+    <%= render "admin/shared/markdown_field", form: form, field: :story, label: "Story", rows: 12, placeholder: "What the car is, why it matters, its era…" %>
+  </section>
+
+  <section class="space-y-4 border-t border-neutral-800 pt-8" data-controller="nested-form">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-black uppercase tracking-tight text-white">Generations</h2>
+        <p class="text-sm text-neutral-500">Optional. e.g. “991.2 (2019–2022)”, “992 (2023–)”. Shown in this order.</p>
+      </div>
+      <button type="button" data-action="nested-form#add" class="<%= AdminHelper::SECONDARY_BUTTON %>">+ Add generation</button>
+    </div>
+
+    <div data-nested-form-target="container" class="space-y-5">
+      <%= form.fields_for :generations do |generation_form| %>
+        <%= render "admin/cars/generation_fields", form: generation_form %>
+      <% end %>
+    </div>
+
+    <template data-nested-form-target="template">
+      <%= form.fields_for :generations, Generation.new, child_index: "NEW_RECORD" do |generation_form| %>
+        <%= render "admin/cars/generation_fields", form: generation_form %>
+      <% end %>
+    </template>
+  </section>
+
+  <section class="space-y-3 border-t border-neutral-800 pt-8">
+    <label class="flex items-center gap-3 text-sm font-semibold text-white">
+      <%= form.check_box :published, class: "size-4 accent-red-600" %>
+      Published — visible on the public site
+    </label>
+    <p class="text-xs text-neutral-500">Leave unchecked to keep it as a draft. Publishing needs a story and an image.</p>
+  </section>
+
+  <div class="flex flex-wrap items-center gap-5 border-t border-neutral-800 pt-6">
+    <%= form.submit "Save car", class: AdminHelper::PRIMARY_BUTTON %>
+    <%= link_to "Cancel", admin_cars_path, class: "text-sm font-semibold text-neutral-400 hover:text-white" %>
+    <% if car.persisted? %>
+      <span class="ml-auto">
+        <%= button_to "Delete car", admin_car_path(car), method: :delete, form: { data: { turbo_confirm: "Delete “#{car.name}”?" } }, class: "cursor-pointer text-sm font-semibold text-neutral-500 hover:text-red-400" %>
+      </span>
+    <% end %>
+  </div>
+<% end %>

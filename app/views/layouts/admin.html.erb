@@ -28,7 +28,11 @@
         <% if authenticated? %>
           <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-neutral-300">
             <%= link_to "Dashboard", admin_root_path, class: "hover:text-red-400" %>
-            <%= link_to "View site", "/", class: "hover:text-red-400" %>
+            <%= link_to "Cars", admin_cars_path, class: "hover:text-red-400" %>
+            <%= link_to "Circuits", admin_circuits_path, class: "hover:text-red-400" %>
+            <%= link_to "Drivers", admin_drivers_path, class: "hover:text-red-400" %>
+            <%= link_to "Teams", admin_teams_path, class: "hover:text-red-400" %>
+            <%= link_to "View site", "/", class: "text-neutral-500 hover:text-red-400", data: { turbo: false } %>
             <%= button_to "Sign out", admin_session_path, method: :delete, class: "cursor-pointer text-neutral-400 hover:text-red-400" %>
           </nav>
         <% end %>

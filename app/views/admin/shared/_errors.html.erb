@@ -1,0 +1,12 @@
+<% if object.errors.any? %>
+  <div class="border border-red-800 bg-red-950/50 px-4 py-3 text-sm text-red-200" role="alert">
+    <p class="text-xs font-bold uppercase tracking-widest text-red-400">
+      <%= pluralize(object.errors.count, "problem") %> stopped this from saving
+    </p>
+    <ul class="mt-2 list-disc space-y-1 pl-5">
+      <% object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

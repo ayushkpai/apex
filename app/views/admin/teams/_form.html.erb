@@ -1,0 +1,45 @@
+<%= form_with model: [ :admin, team ], class: "space-y-8" do |form| %>
+  <%= render "admin/shared/errors", object: team %>
+
+  <section class="space-y-6">
+    <div>
+      <%= form.label :name, class: AdminHelper::LABEL_CLASS %>
+      <%= form.text_field :name, required: true, class: AdminHelper::INPUT_CLASS, placeholder: "e.g. Ferrari" %>
+      <% team.errors[:name].each do |message| %>
+        <p class="mt-2 text-xs text-red-400"><%= message %></p>
+      <% end %>
+    </div>
+
+    <%= render "admin/shared/image_field", form: form, slot: :image, url_field: :image_url, label: "Team image" %>
+
+    <%= render "admin/shared/markdown_field", form: form, field: :story, label: "Story", rows: 12, placeholder: "The team's history, character, what it races…" %>
+  </section>
+
+  <section class="space-y-6 border-t border-neutral-800 pt-8">
+    <div>
+      <h2 class="text-lg font-black uppercase tracking-tight text-white">Links</h2>
+      <p class="text-sm text-neutral-500">Shown as cards on this team's page (and in the reverse direction on driver pages). Links never appear on car pages.</p>
+    </div>
+
+    <%= render "admin/shared/multi_select", form: form, field: :driver_ids, collection: Driver.alphabetical, label: "Drivers", hint: "Drivers linked with this team." %>
+    <%= render "admin/shared/multi_select", form: form, field: :car_ids, collection: Car.alphabetical, label: "Cars", hint: "Cars linked with this team." %>
+  </section>
+
+  <section class="space-y-3 border-t border-neutral-800 pt-8">
+    <label class="flex items-center gap-3 text-sm font-semibold text-white">
+      <%= form.check_box :published, class: "size-4 accent-red-600" %>
+      Published — visible on the public site
+    </label>
+    <p class="text-xs text-neutral-500">Leave unchecked to keep it as a draft. Publishing needs a story.</p>
+  </section>
+
+  <div class="flex flex-wrap items-center gap-5 border-t border-neutral-800 pt-6">
+    <%= form.submit "Save team", class: AdminHelper::PRIMARY_BUTTON %>
+    <%= link_to "Cancel", admin_teams_path, class: "text-sm font-semibold text-neutral-400 hover:text-white" %>
+    <% if team.persisted? %>
+      <span class="ml-auto">
+        <%= button_to "Delete team", admin_team_path(team), method: :delete, form: { data: { turbo_confirm: "Delete “#{team.name}”?" } }, class: "cursor-pointer text-sm font-semibold text-neutral-500 hover:text-red-400" %>
+      </span>
+    <% end %>
+  </div>
+<% end %>

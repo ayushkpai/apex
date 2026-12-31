@@ -1,0 +1,48 @@
+<%= form_with model: [ :admin, driver ], class: "space-y-8" do |form| %>
+  <%= render "admin/shared/errors", object: driver %>
+
+  <section class="space-y-6">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <%= form.label :name, class: AdminHelper::LABEL_CLASS %>
+        <%= form.text_field :name, required: true, class: AdminHelper::INPUT_CLASS, placeholder: "e.g. Ayrton Senna" %>
+      </div>
+      <div>
+        <%= form.label :nationality, class: AdminHelper::LABEL_CLASS %>
+        <%= form.text_field :nationality, class: AdminHelper::INPUT_CLASS, placeholder: "e.g. Brazil" %>
+      </div>
+    </div>
+
+    <%= render "admin/shared/image_field", form: form, slot: :photo, url_field: :photo_url, label: "Photo" %>
+
+    <%= render "admin/shared/markdown_field", form: form, field: :story, label: "Bio & story", rows: 12, placeholder: "Who they are, their career, what makes them notable…" %>
+  </section>
+
+  <section class="space-y-6 border-t border-neutral-800 pt-8">
+    <div>
+      <h2 class="text-lg font-black uppercase tracking-tight text-white">Links</h2>
+      <p class="text-sm text-neutral-500">Shown as cards on this driver's page (and in the reverse direction on team pages). Links never appear on car pages.</p>
+    </div>
+
+    <%= render "admin/shared/multi_select", form: form, field: :team_ids, collection: Team.alphabetical, label: "Teams", hint: "Teams this driver is linked with." %>
+    <%= render "admin/shared/multi_select", form: form, field: :car_ids, collection: Car.alphabetical, label: "Cars", hint: "Cars this driver is linked with." %>
+  </section>
+
+  <section class="space-y-3 border-t border-neutral-800 pt-8">
+    <label class="flex items-center gap-3 text-sm font-semibold text-white">
+      <%= form.check_box :published, class: "size-4 accent-red-600" %>
+      Published — visible on the public site
+    </label>
+    <p class="text-xs text-neutral-500">Leave unchecked to keep it as a draft. Publishing needs a story.</p>
+  </section>
+
+  <div class="flex flex-wrap items-center gap-5 border-t border-neutral-800 pt-6">
+    <%= form.submit "Save driver", class: AdminHelper::PRIMARY_BUTTON %>
+    <%= link_to "Cancel", admin_drivers_path, class: "text-sm font-semibold text-neutral-400 hover:text-white" %>
+    <% if driver.persisted? %>
+      <span class="ml-auto">
+        <%= button_to "Delete driver", admin_driver_path(driver), method: :delete, form: { data: { turbo_confirm: "Delete “#{driver.name}”?" } }, class: "cursor-pointer text-sm font-semibold text-neutral-500 hover:text-red-400" %>
+      </span>
+    <% end %>
+  </div>
+<% end %>

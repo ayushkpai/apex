@@ -6,6 +6,10 @@ module Sluggable
     validates :slug, presence: true, uniqueness: true
   end
 
+  def to_param
+    slug
+  end
+
   private
     def assign_slug
       return unless slug.blank? || will_save_change_to_name?

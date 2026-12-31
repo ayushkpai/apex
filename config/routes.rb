@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   namespace :admin do
     resource :session, only: [ :new, :create, :destroy ]
     root "dashboard#index"
+
+    resources :cars, :circuits, :drivers, :teams
+    post "markdown/preview", to: "markdown#preview", as: :markdown_preview
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

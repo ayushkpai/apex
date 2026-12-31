@@ -1,0 +1,14 @@
+<% content_for :title, "Edit #{@driver.name} · Apex Admin" %>
+
+<section class="space-y-8">
+  <header>
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Drivers</p>
+    <h1 class="mt-2 text-4xl font-black uppercase tracking-tight text-white"><%= @driver.name %></h1>
+    <div class="mt-2 flex flex-wrap items-center gap-3">
+      <%= admin_status_badge(@driver.published?) %>
+      <span class="text-xs text-neutral-500">/drivers/<%= @driver.slug %></span>
+    </div>
+  </header>
+
+  <%= render "form", driver: @driver %>
+</section>

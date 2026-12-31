@@ -1,0 +1,27 @@
+<% rows = local_assigns.fetch(:rows, 10) %>
+<% placeholder = local_assigns.fetch(:placeholder, "") %>
+
+<div data-controller="markdown-preview" data-markdown-preview-url-value="<%= admin_markdown_preview_path %>">
+  <div class="flex items-baseline justify-between gap-4">
+    <%= form.label field, label, class: AdminHelper::LABEL_CLASS %>
+    <span class="text-xs text-neutral-500">Markdown · live preview</span>
+  </div>
+
+  <div class="mt-2 grid gap-4 xl:grid-cols-2">
+    <div>
+      <%= form.text_area field, rows: rows, placeholder: placeholder,
+            data: { markdown_preview_target: "input", action: "input->markdown-preview#update" },
+            class: "block w-full border border-neutral-700 bg-neutral-900 p-3 font-mono text-sm leading-relaxed text-white placeholder-neutral-600 focus:border-red-500 focus:outline-none" %>
+      <% form.object.errors[field].each do |message| %>
+        <p class="mt-2 text-xs text-red-400"><%= message %></p>
+      <% end %>
+    </div>
+
+    <div class="min-h-40 border border-neutral-800 bg-black/40 p-4">
+      <p class="mb-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-neutral-500">Preview</p>
+      <div data-markdown-preview-target="preview" class="markdown">
+        <%= render_markdown(form.object.public_send(field)) %>
+      </div>
+    </div>
+  </div>
+</div>
