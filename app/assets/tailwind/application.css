@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+::selection {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
 @layer components {
   .markdown {
     color: #e5e5e5;
