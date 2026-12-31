@@ -11,7 +11,7 @@
 
   <% hero = record_image_source(@team, :image, :image_url) %>
   <% if hero.present? %>
-    <figure class="mb-10 overflow-hidden border border-neutral-800 bg-neutral-950">
+    <figure class="mb-10 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
       <%= image_tag hero, alt: @team.name, class: "max-h-[34rem] w-full object-cover" %>
     </figure>
   <% end %>

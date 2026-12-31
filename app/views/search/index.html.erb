@@ -4,14 +4,14 @@
 
 <%= form_with url: search_path, method: :get, class: "mb-10 max-w-2xl", role: "search" do |form| %>
   <label for="search-page-input" class="sr-only">Search by name</label>
-  <div class="flex border border-neutral-700 bg-neutral-950 transition focus-within:border-red-500">
+  <div class="flex overflow-hidden rounded-xl border border-neutral-700 bg-neutral-950 transition focus-within:border-red-500">
     <%= form.search_field :q, id: "search-page-input", value: @query, placeholder: "e.g. Porsche, Spa, Senna, Ferrari…", autofocus: true, autocomplete: "off", class: "min-w-0 flex-1 bg-transparent px-4 py-3 text-base text-white placeholder-neutral-500 focus:outline-none" %>
     <button type="submit" class="cursor-pointer bg-red-600 px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-red-500">Search</button>
   </div>
 <% end %>
 
 <% if @query.blank? %>
-  <p class="border border-dashed border-neutral-800 px-6 py-12 text-center text-neutral-500">Type a name above to start searching.</p>
+  <p class="rounded-xl border border-dashed border-neutral-800 px-6 py-12 text-center text-neutral-500">Type a name above to start searching.</p>
 <% else %>
   <% total = @results.values.sum(&:size) %>
   <p class="mb-8 text-sm text-neutral-400">

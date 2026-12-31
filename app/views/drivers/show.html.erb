@@ -8,14 +8,14 @@
     <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Driver</p>
     <h1 class="mt-3 text-4xl font-black uppercase italic leading-none tracking-tight text-white sm:text-6xl"><%= @driver.name %></h1>
     <% if @driver.nationality.present? %>
-      <p class="mt-4 inline-block border border-neutral-800 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-300"><%= @driver.nationality %></p>
+      <p class="mt-4 inline-block rounded-full border border-neutral-800 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-300"><%= @driver.nationality %></p>
     <% end %>
   </header>
 
   <div class="grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr]">
     <% photo = record_image_source(@driver, :photo, :photo_url) %>
     <% if photo.present? %>
-      <figure class="overflow-hidden border border-neutral-800 bg-neutral-950">
+      <figure class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
         <%= image_tag photo, alt: @driver.name, class: "aspect-[3/4] w-full object-cover" %>
       </figure>
     <% end %>

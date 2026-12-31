@@ -11,7 +11,7 @@
 
   <% hero = record_image_source(@car, :image, :image_url) %>
   <% if hero.present? %>
-    <figure class="mb-10 overflow-hidden border border-neutral-800 bg-neutral-950">
+    <figure class="mb-10 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
       <%= image_tag hero, alt: @car.name, class: "max-h-[34rem] w-full object-cover" %>
     </figure>
   <% end %>
@@ -29,13 +29,13 @@
 
       <div class="space-y-10">
         <% @car.generations.each_with_index do |generation, index| %>
-          <section class="grid gap-6 border border-neutral-800 bg-neutral-950 p-6 sm:p-8 <%= generation.image.attached? || generation.image_url.present? ? "lg:grid-cols-[minmax(0,18rem)_1fr]" : "" %>">
+          <section class="grid gap-6 rounded-2xl border border-neutral-800 bg-neutral-950 p-6 sm:p-8 <%= generation.image.attached? || generation.image_url.present? ? "lg:grid-cols-[minmax(0,18rem)_1fr]" : "" %>">
             <div>
               <p class="text-4xl font-black italic leading-none text-neutral-800"><%= format("%02d", index + 1) %></p>
               <h3 class="mt-2 text-xl font-black uppercase tracking-tight text-white"><%= generation.label %></h3>
               <% gen_image = record_image_source(generation, :image, :image_url) %>
               <% if gen_image.present? %>
-                <figure class="mt-4 overflow-hidden border border-neutral-800">
+                <figure class="mt-4 overflow-hidden rounded-xl border border-neutral-800">
                   <%= image_tag gen_image, alt: generation.label, loading: "lazy", class: "max-h-64 w-full object-cover" %>
                 </figure>
               <% end %>

@@ -1,5 +1,5 @@
 <% if object.errors.any? %>
-  <div class="border border-red-800 bg-red-950/50 px-4 py-3 text-sm text-red-200" role="alert">
+  <div class="rounded-xl border border-red-800 bg-red-950/50 px-4 py-3 text-sm text-red-200" role="alert">
     <p class="text-xs font-bold uppercase tracking-widest text-red-400">
       <%= pluralize(object.errors.count, "problem") %> stopped this from saving
     </p>

@@ -1,6 +1,6 @@
 <%# locals: record, edit_path %>
 <% unless record.published? %>
-  <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border border-amber-700 bg-amber-950/40 px-4 py-3 text-sm text-amber-200" role="status">
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-700 bg-amber-950/40 px-4 py-3 text-sm text-amber-200" role="status">
     <p><strong class="font-bold uppercase tracking-widest text-amber-400">Draft preview</strong> — only you can see this page until it is published.</p>
     <%= link_to "Edit in admin", edit_path, class: "text-xs font-bold uppercase tracking-widest text-amber-300 underline underline-offset-4 hover:text-white" %>
   </div>
