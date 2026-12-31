@@ -1,0 +1,35 @@
+# Ignore bundler config.
+/.bundle
+
+# Ignore environment files.
+/.env*
+
+# Ignore logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Ignore storage (uploaded files and SQLite databases).
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# Ignore secrets.
+/config/master.key
+/config/credentials/*.key
+
+# Ignore generated assets.
+/public/assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+# Ignore OS files.
+.DS_Store
