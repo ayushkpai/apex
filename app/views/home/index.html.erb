@@ -1,5 +1,19 @@
 <% content_for :title, "Apex — Race cars, circuits, drivers and teams" %>
 
+<section class="mb-6 overflow-hidden rounded-3xl border border-neutral-800 bg-gradient-to-br from-violet-950/60 via-neutral-950 to-black">
+  <div class="h-1 w-full bg-gradient-to-r from-violet-500 via-sky-400 to-emerald-400"></div>
+  <%= link_to "https://ayushpai.com", class: "group flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-6", target: "_blank", rel: "noopener noreferrer" do %>
+    <div class="flex items-center gap-4">
+      <%= image_tag "https://ayushpai.com/images/logo.png", alt: "Ayush Pai logo", class: "size-14 flex-none rounded-full border border-violet-500/40 object-cover shadow-lg shadow-violet-950/50" %>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.3em] text-violet-300">Built by</p>
+        <p class="mt-1 text-xl font-black uppercase italic tracking-tight text-white transition group-hover:text-violet-200 sm:text-2xl">Ayush Pai</p>
+      </div>
+    </div>
+    <span class="self-start rounded-lg border border-violet-500/50 bg-violet-600/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-violet-200 transition group-hover:bg-violet-600 group-hover:text-white sm:self-auto">Visit ayushpai.com →</span>
+  <% end %>
+</section>
+
 <section class="relative overflow-hidden rounded-3xl border border-neutral-800 bg-gradient-to-br from-red-950/60 via-violet-950/40 to-black px-6 py-12 sm:px-10 sm:py-16">
   <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 via-amber-400 to-emerald-400"></div>
   <p class="text-xs font-bold uppercase tracking-[0.4em] text-amber-300">The free racing reference</p>
