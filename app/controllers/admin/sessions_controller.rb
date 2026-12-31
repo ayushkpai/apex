@@ -3,9 +3,10 @@ module Admin
     layout "admin"
 
     allow_unauthenticated_access only: %i[ new create ]
-    rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_admin_session_path, alert: "Too many attempts. Try again in a few minutes." }
+    rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to admin_login_path, alert: "Too many attempts. Try again in a few minutes." }
 
     def new
+      redirect_to admin_root_path if authenticated?
     end
 
     def create
@@ -13,13 +14,13 @@ module Admin
         start_new_session_for user
         redirect_to after_authentication_url
       else
-        redirect_to new_admin_session_path, alert: "Incorrect email or password."
+        redirect_to admin_login_path, alert: "Incorrect email or password."
       end
     end
 
     def destroy
       terminate_session
-      redirect_to new_admin_session_path, status: :see_other, notice: "Signed out."
+      redirect_to admin_login_path, status: :see_other, notice: "Signed out."
     end
   end
 end

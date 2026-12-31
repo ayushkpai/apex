@@ -7,7 +7,7 @@ class Admin::TeamsControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     get admin_teams_path
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "create a published team with driver and car links" do

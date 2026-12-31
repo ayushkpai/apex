@@ -8,7 +8,7 @@ class Admin::CircuitsControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     get admin_circuits_path
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "create a published circuit with two layouts" do

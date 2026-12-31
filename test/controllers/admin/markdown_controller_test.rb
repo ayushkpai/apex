@@ -5,7 +5,7 @@ class Admin::MarkdownControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     post admin_markdown_preview_path, params: { text: "# Hi" }, as: :json
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "renders markdown and strips unsafe HTML" do

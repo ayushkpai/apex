@@ -7,7 +7,7 @@ class Admin::DriversControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     get admin_drivers_path
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "create a published driver with team and car links" do

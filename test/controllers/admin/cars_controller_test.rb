@@ -8,7 +8,7 @@ class Admin::CarsControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     get admin_cars_path
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "index lists cars" do

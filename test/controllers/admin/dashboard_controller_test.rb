@@ -5,7 +5,7 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
 
   test "requires authentication" do
     get admin_root_path
-    assert_redirected_to new_admin_session_path
+    assert_redirected_to admin_login_path
   end
 
   test "shows content counts" do

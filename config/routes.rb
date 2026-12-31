@@ -9,7 +9,10 @@ Rails.application.routes.draw do
   get "search", to: "search#index", as: :search
 
   namespace :admin do
-    resource :session, only: [ :new, :create, :destroy ]
+    get "login", to: "sessions#new", as: :login
+    post "login", to: "sessions#create"
+    match "logout", to: "sessions#destroy", via: [ :get, :delete ], as: :logout
+
     root "dashboard#index"
 
     resources :cars, :circuits, :drivers, :teams
