@@ -1,0 +1,52 @@
+<% content_for :title, @query.present? ? "Search: #{@query} · Apex" : "Search · Apex" %>
+
+<%= render "shared/section_header", kicker: "Find anything", title: "Search", description: "Search by name across every car, circuit, driver and team on Apex." %>
+
+<%= form_with url: search_path, method: :get, class: "mb-10 max-w-2xl", role: "search" do |form| %>
+  <label for="search-page-input" class="sr-only">Search by name</label>
+  <div class="flex border border-neutral-700 bg-neutral-950 transition focus-within:border-red-500">
+    <%= form.search_field :q, id: "search-page-input", value: @query, placeholder: "e.g. Porsche, Spa, Senna, Ferrari…", autofocus: true, autocomplete: "off", class: "min-w-0 flex-1 bg-transparent px-4 py-3 text-base text-white placeholder-neutral-500 focus:outline-none" %>
+    <button type="submit" class="cursor-pointer bg-red-600 px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition hover:bg-red-500">Search</button>
+  </div>
+<% end %>
+
+<% if @query.blank? %>
+  <p class="border border-dashed border-neutral-800 px-6 py-12 text-center text-neutral-500">Type a name above to start searching.</p>
+<% else %>
+  <% total = @results.values.sum(&:size) %>
+  <p class="mb-8 text-sm text-neutral-400">
+    <% if total.zero? %>
+      No pages match <strong class="font-bold text-white">“<%= @query %>”</strong>.
+    <% else %>
+      <%= pluralize(total, "result") %> for <strong class="font-bold text-white">“<%= @query %>”</strong>.
+    <% end %>
+  </p>
+
+  <% @results.each do |label, records| %>
+    <% next if records.empty? %>
+    <section class="mb-12">
+      <header class="mb-5 flex items-baseline justify-between gap-3 border-b border-neutral-900 pb-3">
+        <h2 class="text-2xl font-black uppercase italic tracking-tight text-white"><%= label %></h2>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-500"><%= records.size %></span>
+      </header>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <% records.each do |record| %>
+          <% image =
+               case record
+               when Car then record_image_source(record, :image, :image_url)
+               when Circuit
+                 layout = record.layouts.first
+                 layout && record_image_source(layout, :map, :map_url)
+               when Driver then record_image_source(record, :photo, :photo_url)
+               when Team then record_image_source(record, :image, :image_url)
+               end %>
+          <%= render "shared/card",
+                title: record.name,
+                path: public_path_for(record),
+                image: image,
+                kicker: label.singularize %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

@@ -1,0 +1,17 @@
+<% content_for :title, "Drivers · Apex" %>
+
+<%= render "shared/section_header", kicker: "A–Z", title: "Drivers", description: "The people behind the wheel." %>
+
+<% if @drivers.any? %>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <% @drivers.each do |driver| %>
+      <%= render "shared/card",
+            title: driver.name,
+            path: driver_path(driver),
+            image: record_image_source(driver, :photo, :photo_url),
+            subtitle: driver.nationality.presence %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="border border-dashed border-neutral-800 px-6 py-14 text-center text-neutral-400">No drivers published yet.</p>
+<% end %>

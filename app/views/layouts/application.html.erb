@@ -1,31 +1,40 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Apex" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="description" content="<%= content_for(:description) || "A free public reference for race cars, circuits, drivers and teams." %>">
     <meta name="application-name" content="Apex">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-screen bg-black text-neutral-200 antialiased selection:bg-red-600 selection:text-white">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-red-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">Skip to content</a>
+
+    <%= render "shared/header" %>
+
+    <main id="main" class="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
+      <% if notice = flash[:notice] %>
+        <p class="mb-8 border border-emerald-800 bg-emerald-950/50 px-4 py-3 text-sm font-medium text-emerald-200" role="status"><%= notice %></p>
+      <% end %>
+
+      <% if alert = flash[:alert] %>
+        <p class="mb-8 border border-red-800 bg-red-950/50 px-4 py-3 text-sm font-medium text-red-200" role="alert"><%= alert %></p>
+      <% end %>
+
       <%= yield %>
     </main>
+
+    <%= render "shared/footer" %>
   </body>
 </html>

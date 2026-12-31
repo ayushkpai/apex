@@ -1,0 +1,17 @@
+<% content_for :title, "Cars · Apex" %>
+
+<%= render "shared/section_header", kicker: "A–Z", title: "Cars", description: "One page per model name, with every generation inside." %>
+
+<% if @cars.any? %>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <% @cars.each do |car| %>
+      <%= render "shared/card",
+            title: car.name,
+            path: car_path(car),
+            image: record_image_source(car, :image, :image_url),
+            subtitle: pluralize(car.generations.size, "generation") %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="border border-dashed border-neutral-800 px-6 py-14 text-center text-neutral-400">No cars published yet.</p>
+<% end %>

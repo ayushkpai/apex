@@ -1,0 +1,17 @@
+<% content_for :title, "Teams · Apex" %>
+
+<%= render "shared/section_header", kicker: "A–Z", title: "Teams", description: "The outfits that go racing." %>
+
+<% if @teams.any? %>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <% @teams.each do |team| %>
+      <%= render "shared/card",
+            title: team.name,
+            path: team_path(team),
+            image: record_image_source(team, :image, :image_url),
+            subtitle: pluralize(team.drivers.size, "driver") %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="border border-dashed border-neutral-800 px-6 py-14 text-center text-neutral-400">No teams published yet.</p>
+<% end %>

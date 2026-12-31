@@ -1,0 +1,17 @@
+<%# locals: kicker, title, description: nil, all_path: nil, all_label: nil %>
+<% description = local_assigns[:description] %>
+<% all_path = local_assigns[:all_path] %>
+<% all_label = local_assigns[:all_label] %>
+
+<header class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-900 pb-6">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500"><%= kicker %></p>
+    <h1 class="mt-2 text-4xl font-black uppercase italic tracking-tight text-white sm:text-5xl"><%= title %></h1>
+    <% if description.present? %>
+      <p class="mt-3 max-w-2xl text-sm text-neutral-400"><%= description %></p>
+    <% end %>
+  </div>
+  <% if all_path.present? %>
+    <%= link_to all_label, all_path, class: "text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 hover:text-red-400" %>
+  <% end %>
+</header>

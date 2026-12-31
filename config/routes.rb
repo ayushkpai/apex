@@ -1,4 +1,13 @@
 Rails.application.routes.draw do
+  root "home#index"
+
+  resources :cars, only: %i[ index show ], param: :slug
+  resources :circuits, only: %i[ index show ], param: :slug
+  resources :drivers, only: %i[ index show ], param: :slug
+  resources :teams, only: %i[ index show ], param: :slug
+
+  get "search", to: "search#index", as: :search
+
   namespace :admin do
     resource :session, only: [ :new, :create, :destroy ]
     root "dashboard#index"

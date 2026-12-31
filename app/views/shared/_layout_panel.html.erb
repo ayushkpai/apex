@@ -1,0 +1,21 @@
+<% map = record_image_source(layout, :map, :map_url) %>
+<section class="border border-neutral-800 bg-neutral-950">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-800 px-6 py-4">
+    <h3 class="text-xl font-black uppercase tracking-tight text-white"><%= layout.name %></h3>
+    <span class="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-neutral-500">Layout map</span>
+  </div>
+
+  <div class="flex items-center justify-center bg-black px-6 py-8 sm:px-10">
+    <% if map.present? %>
+      <%= image_tag map, alt: "#{layout.name} map", loading: "lazy", class: "mx-auto max-h-[30rem] w-auto max-w-full object-contain" %>
+    <% else %>
+      <p class="py-16 text-sm text-neutral-600">No map added for this layout yet.</p>
+    <% end %>
+  </div>
+
+  <% if layout.text.present? %>
+    <div class="border-t border-neutral-800 px-6 py-6">
+      <div class="markdown"><%= render_markdown(layout.text) %></div>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,18 @@
+<% content_for :title, "Circuits · Apex" %>
+
+<%= render "shared/section_header", kicker: "A–Z", title: "Circuits", description: "Famous circuits past and present — every layout keeps its own map." %>
+
+<% if @circuits.any? %>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <% @circuits.each do |circuit| %>
+      <% layout = circuit.layouts.first %>
+      <%= render "shared/card",
+            title: circuit.name,
+            path: circuit_path(circuit),
+            image: layout && record_image_source(layout, :map, :map_url),
+            subtitle: pluralize(circuit.layouts.size, "layout") %>
+    <% end %>
+  </div>
+<% else %>
+  <p class="border border-dashed border-neutral-800 px-6 py-14 text-center text-neutral-400">No circuits published yet.</p>
+<% end %>

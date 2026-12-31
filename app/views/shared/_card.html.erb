@@ -1,0 +1,25 @@
+<%# locals: title, path, image: nil, subtitle: nil, kicker: nil %>
+<% subtitle = local_assigns[:subtitle] %>
+<% kicker = local_assigns[:kicker] %>
+<% image = local_assigns[:image] %>
+
+<%= link_to path, class: "group flex flex-col overflow-hidden border border-neutral-800 bg-neutral-950 transition hover:border-red-600" do %>
+  <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+    <% if image.present? %>
+      <%= image_tag image, alt: "", loading: "lazy", class: "size-full object-cover transition duration-500 group-hover:scale-105" %>
+    <% else %>
+      <div class="flex size-full items-center justify-center bg-gradient-to-br from-neutral-900 via-neutral-950 to-red-950/50">
+        <span class="text-5xl font-black italic tracking-tighter text-neutral-700 transition group-hover:text-red-800"><%= title.to_s.first.upcase %></span>
+      </div>
+    <% end %>
+    <% if kicker.present? %>
+      <span class="absolute left-3 top-3 bg-black/80 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-red-400"><%= kicker %></span>
+    <% end %>
+  </div>
+  <div class="flex flex-1 flex-col justify-between gap-1 border-t border-neutral-800 px-4 py-3 group-hover:border-red-900">
+    <h3 class="text-base font-extrabold uppercase leading-tight tracking-tight text-white group-hover:text-red-400"><%= title %></h3>
+    <% if subtitle.present? %>
+      <p class="text-xs font-medium uppercase tracking-widest text-neutral-500"><%= subtitle %></p>
+    <% end %>
+  </div>
+<% end %>

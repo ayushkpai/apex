@@ -1,0 +1,50 @@
+<% content_for :title, "#{@circuit.name} · Circuits · Apex" %>
+<% content_for :description, "#{@circuit.name} — story and layouts." %>
+
+<%= render "shared/draft_banner", record: @circuit, edit_path: edit_admin_circuit_path(@circuit) %>
+
+<article>
+  <header class="mb-10">
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Circuit</p>
+    <h1 class="mt-3 text-4xl font-black uppercase italic leading-none tracking-tight text-white sm:text-6xl"><%= @circuit.name %></h1>
+  </header>
+
+  <div class="max-w-3xl">
+    <div class="markdown"><%= render_markdown(@circuit.story) %></div>
+  </div>
+
+  <% if @layouts.any? %>
+    <section class="mt-16">
+      <header class="mb-6 border-b border-neutral-900 pb-4">
+        <p class="text-xs font-bold uppercase tracking-[0.35em] text-red-500">Layouts</p>
+        <h2 class="mt-2 text-3xl font-black uppercase italic tracking-tight text-white">The maps</h2>
+      </header>
+
+      <% if @layouts.size > 1 %>
+        <div data-controller="tabs">
+          <div class="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Circuit layouts">
+            <% @layouts.each_with_index do |layout, index| %>
+              <button type="button" role="tab"
+                      id="layout-tab-<%= index %>"
+                      aria-controls="layout-panel-<%= index %>"
+                      aria-selected="<%= index.zero? %>"
+                      data-tabs-target="tab"
+                      data-action="tabs#select"
+                      class="cursor-pointer border px-4 py-2 text-xs font-bold uppercase tracking-widest transition <%= index.zero? ? "border-red-600 bg-red-600 text-white" : "border-neutral-800 text-neutral-400 hover:text-white" %>">
+                <%= layout.name %>
+              </button>
+            <% end %>
+          </div>
+
+          <% @layouts.each_with_index do |layout, index| %>
+            <div id="layout-panel-<%= index %>" role="tabpanel" aria-labelledby="layout-tab-<%= index %>" data-tabs-target="panel" class="<%= "hidden" unless index.zero? %>">
+              <%= render "shared/layout_panel", layout: layout %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <%= render "shared/layout_panel", layout: @layouts.first %>
+      <% end %>
+    </section>
+  <% end %>
+</article>
