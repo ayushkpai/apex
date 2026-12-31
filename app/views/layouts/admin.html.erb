@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Admin · Apex" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="application-name" content="Apex">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+    <header class="border-b border-neutral-800 bg-black">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <%= link_to admin_root_path, class: "flex items-baseline gap-2" do %>
+          <span class="text-xl font-black tracking-tight text-white">APEX</span>
+          <span class="text-xs font-bold uppercase tracking-[0.3em] text-red-500">Admin</span>
+        <% end %>
+
+        <% if authenticated? %>
+          <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-neutral-300">
+            <%= link_to "Dashboard", admin_root_path, class: "hover:text-red-400" %>
+            <%= link_to "View site", "/", class: "hover:text-red-400" %>
+            <%= button_to "Sign out", admin_session_path, method: :delete, class: "cursor-pointer text-neutral-400 hover:text-red-400" %>
+          </nav>
+        <% end %>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5 py-10">
+      <% if notice = flash[:notice] %>
+        <p class="mb-6 border border-emerald-700 bg-emerald-950/60 px-4 py-3 text-sm font-medium text-emerald-200" role="status"><%= notice %></p>
+      <% end %>
+
+      <% if alert = flash[:alert] %>
+        <p class="mb-6 border border-red-700 bg-red-950/60 px-4 py-3 text-sm font-medium text-red-200" role="alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

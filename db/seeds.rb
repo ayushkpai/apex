@@ -1,9 +1,11 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Creates the single Admin account from environment variables.
+# Override the defaults in development with APEX_ADMIN_EMAIL and APEX_ADMIN_PASSWORD.
+email = ENV.fetch("APEX_ADMIN_EMAIL", "admin@apex.test")
+password = ENV.fetch("APEX_ADMIN_PASSWORD", "apex-password")
+
+if User.exists?
+  puts "Admin account already exists: #{User.first.email_address}"
+else
+  User.create!(email_address: email, password: password)
+  puts "Admin account created: #{email}"
+end
