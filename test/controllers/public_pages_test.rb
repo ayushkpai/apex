@@ -47,6 +47,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       assert_includes response.body, text
     end
     assert_not_includes response.body, "Draft Car"
+    assert_select "footer a[href='https://ayushpai.com']", text: "Ayush Pai"
   end
 
   test "cars index is alphabetical and hides drafts" do
